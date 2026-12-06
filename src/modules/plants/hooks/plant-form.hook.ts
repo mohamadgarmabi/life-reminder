@@ -1,7 +1,7 @@
 import { revalidateLogic, useField, useStore } from '@tanstack/react-form'
 import type { ChangeEvent, FormEvent } from 'react'
 import { useId, useState } from 'react'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { useAppForm } from '#/modules/shell/components/form-fields'
 import { todayIso } from '#/modules/shell/utils/dates'
 import { t } from '#/modules/shell/utils/i18n'

@@ -92,7 +92,7 @@ const chunk = (changes: Change[]) => {
 
 const readLocal = async () => {
   const db = await getDb()
-  const tx = db.transaction([...DATA_STORES, 'syncState'], 'readonly')
+  const tx = db.transaction([...DATA_STORES, 'syncState' as const], 'readonly')
   const local = (
     await Promise.all(
       DATA_STORES.map(async (store) =>
@@ -118,7 +118,7 @@ const markSynced = async (changes: Change[]) => {
 /** Writes account records into this device's copy; `replace` first empties it (another family's data). */
 const applyRemote = async (records: SyncChange[], replace: boolean) => {
   const db = await getDb()
-  const tx = db.transaction([...DATA_STORES, 'syncState'], 'readwrite')
+  const tx = db.transaction([...DATA_STORES, 'syncState' as const], 'readwrite')
   if (replace) await Promise.all([...DATA_STORES, 'syncState' as const].map((s) => tx.objectStore(s).clear()))
   for (const r of records) {
     const key = keyOf(r.store, r.id)

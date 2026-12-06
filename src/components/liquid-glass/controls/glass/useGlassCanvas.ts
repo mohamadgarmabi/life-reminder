@@ -1,5 +1,3 @@
-'use client'
-
 import { useCallback, useEffect, useRef } from 'react'
 
 import type { GlassViewHandle, GlassViewSpec, GlassViewStats } from './runtime'
@@ -18,7 +16,7 @@ export function useGlassCanvas(spec: GlassViewSpec) {
     const canvas = canvasRef.current
     if (!canvas) return
     let disposed = false
-    // three.js loads lazily so the page still prerenders on the server.
+    // The renderer loads lazily: it is the control's own chunk, fetched when one is on the page.
     import('./runtime')
       .then(({ getGlassRuntime }) => getGlassRuntime())
       .then((runtime) => runtime.createView(canvas, () => specRef.current))

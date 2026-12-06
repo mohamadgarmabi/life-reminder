@@ -1,7 +1,7 @@
 import { revalidateLogic } from '@tanstack/react-form'
 import { Droplets, SprayCan } from 'lucide-react'
 import type { FormEvent } from 'react'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { useLiveQuery } from '#/modules/database/hooks/database.hook'
 import { useAppForm } from '#/modules/shell/components/form-fields'
 import { todayIso, toIsoDate } from '#/modules/shell/utils/dates'

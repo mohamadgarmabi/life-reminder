@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSelector } from '@tanstack/react-store'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import {
   fetchGoogleAccount,
   googleSignInUrl,

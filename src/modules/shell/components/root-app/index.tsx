@@ -3,7 +3,7 @@ import { Outlet } from '@tanstack/react-router'
 import WelcomeView from '#/modules/account/views/welcome-view'
 import { AppShell } from '#/modules/shell/components/app-shell'
 import { StorageError } from '#/modules/shell/components/storage-error'
-import { Toaster } from '#/components/sonner'
+import { GlassToaster } from '#/components/liquid-glass'
 import { UpdatePrompt } from '#/modules/shell/components/update-prompt'
 import { useRootApp } from '#/modules/shell/hooks/shell.hook'
 
@@ -23,7 +23,7 @@ const RootApp = () => {
           <UpdatePrompt />
         </AppShell>
       )}
-      <Toaster />
+      <GlassToaster align="center" />
     </QueryClientProvider>
   )
 }

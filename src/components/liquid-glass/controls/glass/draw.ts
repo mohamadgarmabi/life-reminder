@@ -1,5 +1,3 @@
-// Canvas2D helpers for the layers beneath the glass. Coordinates are CSS px.
-
 export function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   const rr = Math.max(0, Math.min(r, w / 2, h / 2))
   ctx.beginPath()
@@ -94,15 +92,10 @@ export function drawIcon(
 }
 
 /** Scales the slider's spatial optics (designed for a 120-unit lens) to another lens height. */
-export function scaleOptics<
-  T extends {
-    refraction: number
-    restRefraction: number
-    bevelWidth: number
-    shadowSoftness: number
-    shadowOffset: number
-  },
->(o: T, k: number): T {
+export function scaleOptics<T extends { refraction: number; restRefraction: number; bevelWidth: number; shadowSoftness: number; shadowOffset: number }>(
+  o: T,
+  k: number,
+): T {
   return {
     ...o,
     refraction: o.refraction * k,

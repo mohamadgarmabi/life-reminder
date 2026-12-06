@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { z } from 'zod'
 import { toLocalDigits } from '#/modules/shell/utils/format'

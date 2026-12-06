@@ -1,6 +1,6 @@
 import { t, type MessageKey } from '#/modules/shell/utils/i18n'
 import { useState } from 'react'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { formatDate, formatDateLong, formatMoney, relativeDay, toLocalDigits } from '#/modules/shell/utils/format'
 import { installmentRepo } from '#/modules/installments/apis/installments.api'
 import type { InstallmentCardProps, InstallmentStatus } from '#/modules/installments/types'
@@ -41,7 +41,7 @@ const useInstallmentCard = ({ inst, today }: Pick<InstallmentCardProps, 'inst' |
       toast.success(t('installments.card.paidToast', { n: toLocalDigits(next.index + 1), title: inst.title }), {
         action: {
           label: t('installments.card.undo'),
-          onClick: () => void installmentRepo.undoPayment(payment.id).catch(showError),
+          onAction: () => void installmentRepo.undoPayment(payment.id).catch(showError),
         },
       })
     } catch (e) {

@@ -1,5 +1,3 @@
-// Springs and the rest → pressed lens morph, ported from the hero slider engine.
-
 export type Spring = { x: number; v: number }
 
 /** Damped spring toward `target` (omega = speed, zeta = damping ratio; 1 = critical). */
@@ -148,3 +146,4 @@ export function pressedLens(
     shadowOffset: o.shadowOffset * lerp(0.5, 1, pc),
   }
 }
+

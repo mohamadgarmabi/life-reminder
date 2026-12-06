@@ -1,6 +1,6 @@
 import { Bell, Flower2, Target, Wallet } from 'lucide-react'
 import { useEffect } from 'react'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { useGoogleAccount } from '#/modules/account/hooks/google-account.hook'
 import { updateSettings } from '#/modules/settings/stores/settings.store'
 import { t } from '#/modules/shell/utils/i18n'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { useLiveQuery } from '#/modules/database/hooks/database.hook'
 import { notifyDbChange } from '#/modules/database/utils/live'
 import { clearTray, trayCount } from '#/modules/notifications/apis/notifications.api'

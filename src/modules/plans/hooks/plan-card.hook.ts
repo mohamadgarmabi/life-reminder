@@ -1,4 +1,4 @@
-import { toast } from '#/components/sonner'
+import { toast } from '#/components/liquid-glass'
 import { formatJalaliYear } from '#/modules/shell/utils/format'
 import { t } from '#/modules/shell/utils/i18n'
 import { planRepo } from '#/modules/plans/apis/plans.api'
@@ -18,7 +18,7 @@ const usePlanCard = (plan: Plan) => {
         toast.success(t('plans.statusToast', { title: plan.title, status: STATUS[status].label }), {
           action: {
             label: t('plans.undo'),
-            onClick: () => void planRepo.setStatus(plan.id, previous).catch(showError),
+            onAction: () => void planRepo.setStatus(plan.id, previous).catch(showError),
           },
         }),
       )
@@ -30,7 +30,7 @@ const usePlanCard = (plan: Plan) => {
       .remove(plan.id)
       .then(() =>
         toast.success(t('plans.deleted'), {
-          action: { label: t('plans.undo'), onClick: () => void planRepo.restore(plan).catch(showError) },
+          action: { label: t('plans.undo'), onAction: () => void planRepo.restore(plan).catch(showError) },
         }),
       )
       .catch(showError)
