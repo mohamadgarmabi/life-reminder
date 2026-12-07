@@ -1,6 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { AnimationEventHandler, CSSProperties, TransitionEventHandler } from 'react'
 import type { DrawerSize } from './drawer.types'
+
+/** Whether the drawer's box reaches the top edge of the visible viewport. */
+const fillsViewportAt = (node: HTMLElement, size: DrawerSize) => {
+  const rect = node.getBoundingClientRect()
+  const viewportHeight = window.visualViewport?.height ?? window.innerHeight
+  return size === 'full' || (size === 'auto' && (rect.top <= 8 || rect.height >= viewportHeight - 8))
+}
 
 /** Tracks when a bottom drawer reaches the top edge of the visible viewport. */
 const useDrawerViewport = ({
@@ -15,13 +22,10 @@ const useDrawerViewport = ({
   const contentRef = useRef<HTMLDivElement>(null)
   const [fillsViewport, setFillsViewport] = useState(size === 'full')
 
-  const update = useCallback(() => {
+  const update = () => {
     const node = contentRef.current
-    if (!node) return
-    const rect = node.getBoundingClientRect()
-    const viewportHeight = window.visualViewport?.height ?? window.innerHeight
-    setFillsViewport(size === 'full' || (size === 'auto' && (rect.top <= 8 || rect.height >= viewportHeight - 8)))
-  }, [size])
+    if (node) setFillsViewport(fillsViewportAt(node, size))
+  }
 
   const handleAnimationEnd: AnimationEventHandler<HTMLDivElement> = (event) => {
     onAnimationEnd?.(event)
@@ -41,17 +45,18 @@ const useDrawerViewport = ({
   useEffect(() => {
     const node = contentRef.current
     if (!node) return
-    const observer = new ResizeObserver(update)
+    const measure = () => setFillsViewport(fillsViewportAt(node, size))
+    const observer = new ResizeObserver(measure)
     observer.observe(node)
-    window.addEventListener('resize', update)
-    window.visualViewport?.addEventListener('resize', update)
-    update()
+    window.addEventListener('resize', measure)
+    window.visualViewport?.addEventListener('resize', measure)
+    measure()
     return () => {
       observer.disconnect()
-      window.removeEventListener('resize', update)
-      window.visualViewport?.removeEventListener('resize', update)
+      window.removeEventListener('resize', measure)
+      window.visualViewport?.removeEventListener('resize', measure)
     }
-  }, [update])
+  }, [size])
 
   return { contentRef, fillsViewport, contentStyle, handleAnimationEnd, handleTransitionEnd }
 }

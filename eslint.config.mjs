@@ -33,6 +33,8 @@ const conventions = {
     'error',
     { argsIgnorePattern: '^_', varsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' },
   ],
+  // Empty `catch {}` around optional browser APIs is deliberate in this codebase.
+  'no-empty': ['error', { allowEmptyCatch: true }],
 }
 
 const config = tseslint.config(
@@ -44,6 +46,18 @@ const config = tseslint.config(
     files: ['**/*.{ts,tsx,mjs}'],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     rules: conventions,
+  },
+  {
+    // The glass kit is ported from the liquid-glass demos and keeps its own style: function
+    // declarations, inline exports, and ref reads during render for its animation loops.
+    files: ['src/components/liquid-glass/**'],
+    rules: {
+      'func-style': 'off',
+      'no-restricted-syntax': 'off',
+      'react-hooks/refs': 'off',
+      'react-hooks/set-state-in-effect': 'off',
+      'react-hooks/exhaustive-deps': 'off',
+    },
   },
   {
     // TanStack file routes must declare `export const Route = createFileRoute(...)`.

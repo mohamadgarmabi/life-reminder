@@ -895,8 +895,10 @@ function createMorph(matchWidth: boolean, morphs: boolean) {
         recT = 0
       }
       // A morphing surface may stay as it is for a moment before it goes back in (MORPH.closeDelay).
-      if (goal) ((lingered = 0), (rebounding = false))
-      else if (morphs && rewind === null && open.x > 0.004 && lingered < MORPH.closeDelay) {
+      if (goal) {
+        lingered = 0
+        rebounding = false
+      } else if (morphs && rewind === null && open.x > 0.004 && lingered < MORPH.closeDelay) {
         lingered += dt
         return (moving = true)
       }

@@ -14,9 +14,14 @@ type InstallmentFormValues = z.infer<typeof installmentFormSchema>
 
 type InstallmentStatus = 'done' | 'paused' | 'overdue' | 'today' | 'soon' | 'upcoming'
 
+/** A chosen year and 0-based month of the display calendar. */
+type InstallmentPeriod = { year: number; month: number }
+
 type InstallmentCardProps = {
   inst: Installment
   today: IsoDate
+  /** Set while filtering by month: the card shows only that month's payments. */
+  period?: InstallmentPeriod
   onEdit: () => void
   onHistory: () => void
   onDelete: () => void
@@ -35,6 +40,7 @@ export type {
   InstallmentFormValues,
   InstallmentStatus,
   InstallmentCardProps,
+  InstallmentPeriod,
   InstallmentFormProps,
   PaymentHistoryProps,
 }

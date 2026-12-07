@@ -13,7 +13,10 @@ const FEATURES: { icon: typeof Wallet; label: MessageKey }[] = [
   { icon: Target, label: 'account.welcome.plans' },
 ]
 
-const finish = () => updateSettings({ welcomeSeen: true })
+const finish = () => updateSettings({ welcomeSeen: true, guestMode: false })
+
+/** Skips sign-in: everything stays on this device. Signing in later is in Settings. */
+const continueAsGuest = () => updateSettings({ guestMode: true, googleSession: null })
 
 const useWelcome = () => {
   const { isAvailable, isSignedIn, isWaiting, account, signIn, cancelSignIn } = useGoogleAccount()
@@ -34,6 +37,7 @@ const useWelcome = () => {
     iconSrc: `${import.meta.env.BASE_URL}pwa-192x192.png`,
     handleSignIn: signIn,
     handleCancel: cancelSignIn,
+    handleGuest: continueAsGuest,
   }
 }
 

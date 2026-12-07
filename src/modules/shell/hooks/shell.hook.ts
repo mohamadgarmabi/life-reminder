@@ -56,12 +56,13 @@ const useRootApp = () => {
   const db = useSelector(appStore, (s) => s.db)
   // Signed in = a session Google confirmed (welcomeSeen is set when the sign-in finishes).
   const signedIn = useSelector(settingsStore, (s) => s.welcomeSeen && !!s.googleSession)
+  const isGuest = useSelector(settingsStore, (s) => s.guestMode)
   return {
     isDbError: db.state === 'error',
     dbErrorMessage: db.state === 'error' ? db.message : '',
     // Settings are loaded by the time the database is ready, so returning users never see a flash of it.
-    // With sign-in configured the app needs an account; with it off, the app stays local-only.
-    showWelcome: isGoogleSignInAvailable && db.state === 'ready' && !signedIn,
+    // Sign-in is optional: a guest uses the app local-only. With sign-in off, there is no welcome at all.
+    showWelcome: isGoogleSignInAvailable && db.state === 'ready' && !signedIn && !isGuest,
   }
 }
 

@@ -8,6 +8,8 @@ import {
   installmentStatus,
   nextPayment,
   paymentDueDate,
+  paymentIndexesIn,
+  periodStatus,
   remainingPayments,
 } from '#/modules/installments/utils/schedule'
 
@@ -27,10 +29,13 @@ const showError = (e: unknown) => {
   toast.error(e instanceof Error ? e.message : t('installments.saveError'))
 }
 
-const useInstallmentCard = ({ inst, today }: Pick<InstallmentCardProps, 'inst' | 'today'>) => {
+const useInstallmentCard = ({ inst, today, period }: Pick<InstallmentCardProps, 'inst' | 'today' | 'period'>) => {
   const [paying, setPaying] = useState(false)
   const next = nextPayment(inst)
-  const status = installmentStatus(inst, today)
+  // Month filter: only the payments due in that month are shown, and only one of them can be paid now.
+  const periodIndexes = period ? paymentIndexesIn(inst, period.year, period.month) : []
+  const status = period ? periodStatus(inst, periodIndexes, today) : installmentStatus(inst, today)
+  const canPay = !!next && (!period || periodIndexes.includes(next.index))
   const progress = (inst.paidPayments / inst.totalPayments) * 100
 
   const handlePay = async () => {
@@ -54,7 +59,21 @@ const useInstallmentCard = ({ inst, today }: Pick<InstallmentCardProps, 'inst' |
   return {
     paying,
     progress,
-    hasNext: !!next,
+    hasNext: canPay,
+    isPeriod: !!period,
+    periodPayments: periodIndexes.map((n) => {
+      const paid = n < inst.paidPayments
+      return {
+        key: n,
+        label: t('installments.card.periodPayment', {
+          n: toLocalDigits(n + 1),
+          total: toLocalDigits(inst.totalPayments),
+          date: formatDateLong(paymentDueDate(inst, n)),
+        }),
+        stateLabel: t(paid ? 'installments.card.periodPaid' : 'installments.card.periodUnpaid'),
+        stateVariant: paid ? ('secondary' as const) : ('outline' as const),
+      }
+    }),
     statusLabel: t(STATUS[status].label),
     statusVariant: STATUS[status].variant,
     amountLabel: formatMoney(inst.amount, inst.currency),
@@ -65,6 +84,7 @@ const useInstallmentCard = ({ inst, today }: Pick<InstallmentCardProps, 'inst' |
         total: toLocalDigits(inst.totalPayments),
       }) + (next ? t('installments.card.remaining', { n: toLocalDigits(remainingPayments(inst)) }) : ''),
     lastDueLabel: t('installments.card.lastDue', { date: formatDate(paymentDueDate(inst, inst.totalPayments - 1)) }),
+    showNextDue: canPay && !period,
     nextDueLabel: next ? formatDateLong(next.dueDate) : '',
     nextRelativeLabel: next ? relativeDay(next.dueDate) : '',
     relativeClassName: status === 'overdue' ? 'font-medium text-destructive' : 'text-muted-foreground',

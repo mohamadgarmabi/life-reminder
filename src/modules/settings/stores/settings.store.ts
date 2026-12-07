@@ -20,6 +20,8 @@ const settingsSchema = z.object({
   swipeHintSeen: z.boolean(),
   /** The first-launch welcome (sign in with Google or continue without) was answered. */
   welcomeSeen: z.boolean(),
+  /** Chose "continue as guest" on the welcome screen: the app runs local-only, no account needed. */
+  guestMode: z.boolean(),
   /** Random id the sync worker keys this install's Google sign-in by; null = not connected. */
   googleSession: z
     .string()
@@ -46,6 +48,7 @@ const DEFAULT_SETTINGS: Settings = {
   pageTransitions: true,
   swipeHintSeen: false,
   welcomeSeen: false,
+  guestMode: false,
   googleSession: null,
   views: { installments: 'list', reminders: 'list', plants: 'grid' },
   widgets: [

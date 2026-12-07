@@ -1842,8 +1842,10 @@ function createEngine(): GlassEngine | null {
       const d = sent[at + 3]
       let h = held.get(names[i])
       if (h && h[0] === a && h[1] === b && h[2] === c && h[3] === d) continue
-      if (!h) held.set(names[i], (h = [a, b, c, d]))
-      else [h[0], h[1], h[2], h[3]] = [a, b, c, d]
+      if (!h) {
+        h = [a, b, c, d]
+        held.set(names[i], h)
+      } else [h[0], h[1], h[2], h[3]] = [a, b, c, d]
       const to = u(names[i])
       if (sizes[i] === 1) gl.uniform1f(to, a)
       else if (sizes[i] === 2) gl.uniform2f(to, a, b)

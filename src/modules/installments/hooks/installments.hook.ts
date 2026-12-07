@@ -6,13 +6,15 @@ import { toIsoDate } from '#/modules/shell/utils/dates'
 import { formatMoney, localYear, monthNames, toLocalDigits } from '#/modules/shell/utils/format'
 import { useNow } from '#/modules/shell/hooks/now.hook'
 import { installmentRepo } from '#/modules/installments/apis/installments.api'
-import type { Installment, InstallmentFormValues } from '#/modules/installments/types'
+import type { Installment, InstallmentFormValues, InstallmentPeriod } from '#/modules/installments/types'
 import { t } from '#/modules/shell/utils/i18n'
 import {
   installmentStatus,
   nextPayment,
   paymentDueDate,
+  paymentIndexesIn,
   paymentsIn,
+  periodStatus,
   remainingPayments,
 } from '#/modules/installments/utils/schedule'
 
@@ -77,7 +79,11 @@ const useInstallments = () => {
   const active = items.filter((i) => i.isActive)
   const remainingTotal = active.reduce((sum, i) => sum + remainingPayments(i) * i.amount, 0)
   const monthlyTotal = active.reduce((sum, i) => sum + (remainingPayments(i) ? i.amount : 0), 0)
-  const statusOf = (i: Installment) => installmentStatus(i, today)
+  // A chosen month narrows everything to that month's payments: status, totals and the cards.
+  const period: InstallmentPeriod | undefined =
+    year === 'all' || month === 'all' ? undefined : { year: Number(year), month: Number(month) }
+  const statusOf = (i: Installment) =>
+    period ? periodStatus(i, paymentIndexesIn(i, period.year, period.month), today) : installmentStatus(i, today)
   const filters = FILTERS.map((f) => ({ value: f.value, label: t(f.label) }))
   const match: (s: string) => boolean = FILTERS.find((f) => f.value === filter)?.match ?? (() => true)
 
@@ -106,6 +112,7 @@ const useInstallments = () => {
 
   const cards = visible.map((inst) => ({
     inst,
+    period,
     onEdit: () => setDialog({ type: 'edit', item: inst }),
     onHistory: () => setDialog({ type: 'history', item: inst }),
     onDelete: () => void save(installmentRepo.remove(inst.id), t('installments.deleted')),
@@ -145,7 +152,6 @@ const useInstallments = () => {
       { value: 'all', label: t('installments.filter.allMonths') },
       ...months.map((label, m) => ({ value: String(m), label })),
     ],
-    isMonthDisabled: year === 'all',
     periodSummary:
       year === 'all'
         ? undefined
@@ -154,7 +160,11 @@ const useInstallments = () => {
       setYear(v)
       if (v === 'all') setMonth('all')
     },
-    handleMonthChange: setMonth,
+    handleMonthChange: (v: string) => {
+      setMonth(v)
+      // A month on its own means this year's month.
+      if (v !== 'all' && year === 'all') setYear(String(localYear(today)))
+    },
     sort,
     sortOptions: SORT_OPTIONS.map((o) => ({ value: o.value, label: t(o.label) })),
     handleSortChange: setSort,
@@ -165,9 +175,10 @@ const useInstallments = () => {
       ...allTags.map((tg) => ({ value: tg, label: tg })),
     ],
     handleTagChange: setTag,
-    headerDescription: items.length
-      ? t('installments.header', { monthly: formatMoney(monthlyTotal), remaining: formatMoney(remainingTotal) })
-      : undefined,
+    headerDescription:
+      items.length && !period
+        ? t('installments.header', { monthly: formatMoney(monthlyTotal), remaining: formatMoney(remainingTotal) })
+        : undefined,
     isFormOpen: dialog?.type === 'create' || dialog?.type === 'edit',
     formTitle: t(dialog?.type === 'edit' ? 'installments.edit' : 'installments.new'),
     isCreate: dialog?.type === 'create',

@@ -34,7 +34,6 @@ const InstallmentsView = () => {
     month,
     yearOptions,
     monthOptions,
-    isMonthDisabled,
     periodSummary,
     handleYearChange,
     handleMonthChange,
@@ -117,7 +116,6 @@ const InstallmentsView = () => {
                 value={month}
                 onValueChange={handleMonthChange}
                 options={monthOptions}
-                disabled={isMonthDisabled}
               />
               <Select
                 nested
@@ -149,6 +147,7 @@ const InstallmentsView = () => {
             key={card.inst.id}
             inst={card.inst}
             today={today}
+            period={card.period}
             onEdit={card.onEdit}
             onHistory={card.onHistory}
             onDelete={card.onDelete}

@@ -9,11 +9,14 @@ import { Progress } from '#/components/progress'
 import { useInstallmentCard } from '#/modules/installments/hooks/installment-card.hook'
 import type { InstallmentCardProps } from '#/modules/installments/types'
 
-const InstallmentCard = ({ inst, today, onEdit, onHistory, onDelete }: InstallmentCardProps) => {
+const InstallmentCard = ({ inst, today, period, onEdit, onHistory, onDelete }: InstallmentCardProps) => {
   const {
     paying,
     progress,
     hasNext,
+    isPeriod,
+    periodPayments,
+    showNextDue,
     statusLabel,
     statusVariant,
     amountLabel,
@@ -24,7 +27,7 @@ const InstallmentCard = ({ inst, today, onEdit, onHistory, onDelete }: Installme
     nextRelativeLabel,
     relativeClassName,
     handlePay,
-  } = useInstallmentCard({ inst, today })
+  } = useInstallmentCard({ inst, today, period })
 
   return (
     <SwipeRow
@@ -74,9 +77,21 @@ const InstallmentCard = ({ inst, today, onEdit, onHistory, onDelete }: Installme
           </div>
 
           <div className="space-y-1">
-            <Progress value={progress} aria-label={t('installments.card.progress')} />
-            <p className="text-xs text-muted-foreground">{progressLabel}</p>
-            <p className="text-xs text-muted-foreground">{lastDueLabel}</p>
+            {!isPeriod && (
+              <>
+                <Progress value={progress} aria-label={t('installments.card.progress')} />
+                <p className="text-xs text-muted-foreground">{progressLabel}</p>
+                <p className="text-xs text-muted-foreground">{lastDueLabel}</p>
+              </>
+            )}
+            {periodPayments.map((p) => (
+              <div key={p.key} className="flex items-center justify-between gap-2">
+                <p className="text-xs text-muted-foreground">{p.label}</p>
+                <Badge variant={p.stateVariant} className="text-[11px] font-normal">
+                  {p.stateLabel}
+                </Badge>
+              </div>
+            ))}
             {inst.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 pt-0.5">
                 {inst.tags.map((tagName) => (
@@ -91,12 +106,14 @@ const InstallmentCard = ({ inst, today, onEdit, onHistory, onDelete }: Installme
           {/* Narrow grid cell: the pay button drops under the due date. */}
           {hasNext && (
             <div className="flex flex-col items-stretch gap-2 @xs:flex-row @xs:items-center @xs:justify-between @xs:gap-3">
-              <p className="text-xs">
-                <span className="text-muted-foreground">{t('installments.card.nextDue')}</span>
-                {nextDueLabel}
-                <span className={relativeClassName}> ({nextRelativeLabel})</span>
-              </p>
-              <Button size="sm" className="shrink-0" onClick={handlePay} disabled={paying}>
+              {showNextDue && (
+                <p className="text-xs">
+                  <span className="text-muted-foreground">{t('installments.card.nextDue')}</span>
+                  {nextDueLabel}
+                  <span className={relativeClassName}> ({nextRelativeLabel})</span>
+                </p>
+              )}
+              <Button size="sm" className="shrink-0 @xs:ms-auto" onClick={handlePay} disabled={paying}>
                 <Check /> {t('installments.card.markPaid')}
               </Button>
             </div>

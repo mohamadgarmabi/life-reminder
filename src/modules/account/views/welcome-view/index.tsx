@@ -5,7 +5,7 @@ import { useWelcome } from '#/modules/account/hooks/welcome.hook'
 import { useI18n } from '#/modules/shell/hooks/i18n.hook'
 
 const WelcomeView = () => {
-  const { features, canSignIn, isWaiting, signInLabel, iconSrc, handleSignIn, handleCancel } = useWelcome()
+  const { features, canSignIn, isWaiting, signInLabel, iconSrc, handleSignIn, handleCancel, handleGuest } = useWelcome()
   const { t } = useI18n()
 
   return (
@@ -39,6 +39,11 @@ const WelcomeView = () => {
         {isWaiting && (
           <Button variant="ghost" size="sm" className="w-full" onClick={handleCancel}>
             {t('account.welcome.cancel')}
+          </Button>
+        )}
+        {!isWaiting && (
+          <Button variant="ghost" size="lg" className="w-full" onClick={handleGuest}>
+            {t('account.welcome.guest')}
           </Button>
         )}
         {canSignIn && <p className="text-center text-xs text-muted-foreground">{t('account.welcome.calendarHint')}</p>}

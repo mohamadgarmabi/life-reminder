@@ -32,6 +32,9 @@ const fa = {
   'installments.card.markPaid': 'پرداخت شد',
   'installments.card.paidToast': 'قسط {n} «{title}» ثبت شد.',
   'installments.card.undo': 'بازگردانی',
+  'installments.card.periodPayment': 'قسط {n} از {total} · سررسید {date}',
+  'installments.card.periodPaid': 'پرداخت شده',
+  'installments.card.periodUnpaid': 'پرداخت نشده',
 
   'installments.form.title': 'عنوان',
   'installments.form.titlePlaceholder': 'مثلاً وام مسکن',
@@ -128,6 +131,9 @@ const en: Record<keyof typeof fa, string> = {
   'installments.card.markPaid': 'Mark paid',
   'installments.card.paidToast': 'Payment {n} of “{title}” recorded.',
   'installments.card.undo': 'Undo',
+  'installments.card.periodPayment': 'Payment {n} of {total} · due {date}',
+  'installments.card.periodPaid': 'Paid',
+  'installments.card.periodUnpaid': 'Unpaid',
 
   'installments.form.title': 'Title',
   'installments.form.titlePlaceholder': 'e.g. Mortgage',
