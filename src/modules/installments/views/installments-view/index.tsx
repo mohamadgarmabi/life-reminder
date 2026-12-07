@@ -79,7 +79,6 @@ const InstallmentsView = () => {
             value={filter}
             onValueChange={handleFilterChange}
             options={filters}
-            className="w-full"
           />
         )}
       </PageHeader>

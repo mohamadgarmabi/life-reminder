@@ -70,7 +70,7 @@ const PlantsView = () => {
             value={filter}
             onValueChange={handleFilterChange}
             options={filters}
-            className="w-full max-w-full overflow-x-auto"
+            className="overflow-x-auto"
           />
         )}
       </PageHeader>

@@ -23,7 +23,10 @@ const AppShell = ({ children }: { children: ReactNode }) => {
         />
       )}
       {!immersive && (
-        <nav aria-label={navLabel} className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm">
+        <nav
+          aria-label={navLabel}
+          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm"
+        >
           <GlassTabs
             aria-label={navLabel}
             size="lg"
@@ -35,7 +38,8 @@ const AppShell = ({ children }: { children: ReactNode }) => {
               icon: <Icon strokeWidth={1.75} aria-hidden />,
               'aria-label': label,
             }))}
-            className="vt-tab-bar w-full justify-between border border-foreground/10 !bg-transparent backdrop-blur-sm shadow-[var(--material-shadow)] [&_[role=radio]]:min-w-0 [&_[role=radio]]:flex-1 [&_[role=radio]]:flex-col [&_[role=radio]]:gap-0.5 [&_[role=radio]]:px-0 [&_[role=radio]]:text-[9px] [&_[role=radio]_svg]:size-4"
+            highlightClassName="bg-neutral-200 dark:bg-neutral-700"
+            className="vt-tab-bar w-full justify-between border border-foreground/10 !bg-white/85 dark:!bg-transparent backdrop-blur-xl shadow-[var(--material-shadow)] [&_[role=radio][aria-checked=false]]:text-neutral-600 dark:[&_[role=radio][aria-checked=false]]:text-neutral-400 [&_[role=radio]]:min-w-0 [&_[role=radio]]:flex-1 [&_[role=radio]]:flex-col [&_[role=radio]]:gap-0.5 [&_[role=radio]]:px-0 [&_[role=radio]]:text-[9px] [&_[role=radio]_svg]:size-4"
           />
         </nav>
       )}
