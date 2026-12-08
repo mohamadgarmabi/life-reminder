@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { z } from 'zod'
+import type { ActionSheetGroup } from '#/modules/shell/components/action-sheet'
 import type { backupSchema } from '#/modules/settings/apis/backup.api'
 import type { settingsSchema } from '#/modules/settings/stores/settings.store'
 
@@ -33,4 +34,27 @@ interface SettingsRowProps {
   destructive?: boolean
 }
 
-export type { Backup, ParseResult, Settings, SettingsRowProps, SettingsSectionProps }
+interface SettingsPickerOption<T extends string> {
+  value: T
+  label: string
+}
+
+interface SettingsPickerProps {
+  /** Lets a hook find the button (e.g. to start an animation from it). */
+  id?: string
+  /** Sheet title. */
+  title: string
+  /** The current value, shown on the button. */
+  label: string
+  groups: ActionSheetGroup[]
+}
+
+export type {
+  Backup,
+  ParseResult,
+  Settings,
+  SettingsPickerOption,
+  SettingsPickerProps,
+  SettingsRowProps,
+  SettingsSectionProps,
+}

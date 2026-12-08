@@ -3,7 +3,8 @@ import { z } from 'zod'
 import type { Settings } from '#/modules/settings/types'
 
 const settingsSchema = z.object({
-  theme: z.enum(['system', 'light', 'dark']),
+  /** `schedule`: dark from 19:00 to 06:00, light otherwise. */
+  theme: z.enum(['system', 'light', 'dark', 'schedule']),
   /** UI language; also sets the document direction (fa = rtl, en = ltr). */
   language: z.enum(['fa', 'en']),
   notificationsEnabled: z.boolean(),

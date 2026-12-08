@@ -1,20 +1,17 @@
 import { Layers } from 'lucide-react'
-import { Switch } from '#/components/switch'
+import { SettingsPicker } from '#/modules/settings/components/settings-picker'
 import { SettingsRow } from '#/modules/settings/components/settings-row'
 import { useTransitionsCard } from '#/modules/settings/hooks/transitions-card.hook'
-import { useI18n } from '#/modules/shell/hooks/i18n.hook'
 
 const TransitionsCard = () => {
-  const { enabled, handleChange } = useTransitionsCard()
-  const { t } = useI18n()
+  const { t, currentLabel, transitionGroups } = useTransitionsCard()
 
   return (
     <SettingsRow
       icon={Layers}
       tone="bg-sky-500"
       title={t('settings.transitions')}
-      htmlFor="page-transitions"
-      trailing={<Switch id="page-transitions" checked={enabled} onCheckedChange={handleChange} />}
+      trailing={<SettingsPicker title={t('settings.transitions')} label={currentLabel} groups={transitionGroups} />}
     />
   )
 }

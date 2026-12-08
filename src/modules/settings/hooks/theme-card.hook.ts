@@ -1,45 +1,69 @@
 import { useSelector } from '@tanstack/react-store'
-import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
-import { cn } from '#/modules/shell/utils/cn'
+import { sweepPage } from '#/components/liquid-glass/glass-sweep'
 import { settingsStore, updateSettings } from '#/modules/settings/stores/settings.store'
+import type { Settings, SettingsPickerOption } from '#/modules/settings/types'
+import { pickerGroups, pickerLabel } from '#/modules/settings/utils/settings-picker'
 import { useI18n } from '#/modules/shell/hooks/i18n.hook'
-import { sweepPage, sweepFrom } from '#/components/liquid-glass/glass-sweep'
+import { applyDark, resolveDark } from '#/modules/shell/utils/theme'
+
+type Theme = Settings['theme']
+
+/** A quick wave sliding from the top edge down: about a second end to end. */
+const SWEEP_TUNE = {
+  gather: 120,
+  beat: 0,
+  hold: 0.4,
+  strike: 0.6,
+  snap: 140,
+  letGo: 120,
+  wave: {
+    anticipation: 0.05,
+    travel: 0.85,
+    linger: -0.2,
+    rimFade: 0.6,
+    hairlineLinger: 0.1,
+    hairlineFade: 0.5,
+    particleLife: 0.6,
+  },
+}
 
 const useThemeCard = () => {
   const theme = useSelector(settingsStore, (s) => s.theme)
   const { t } = useI18n()
-  const dark = theme === 'dark' || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
 
-  const handleToggle = (e: MouseEvent<HTMLButtonElement>) => {
-    const next = dark ? 'light' : 'dark'
-    const button = e.currentTarget
+  const options: SettingsPickerOption<Theme>[] = [
+    { value: 'system', label: t('settings.themeSystem') },
+    { value: 'light', label: t('settings.themeLightShort') },
+    { value: 'dark', label: t('settings.themeDarkShort') },
+    { value: 'schedule', label: t('settings.themeSchedule') },
+  ]
 
+  const handleSelect = (next: Theme) => {
+    if (next === theme) return
+    const dark = resolveDark(next)
     const change = () => {
-      document.documentElement.classList.toggle('dark', next === 'dark')
+      // Class and status bar flip in the same frame as the new page appears.
+      applyDark(dark)
       flushSync(() => updateSettings({ theme: next }))
     }
-
-    const work = Promise.resolve()
-
-    const sweepOptions = {
-      ...sweepFrom(button, 'top'),
+    // Only a real light/dark flip gets the sweep.
+    if (dark === resolveDark(theme)) return change()
+    const swept = sweepPage({
+      at: { x: innerWidth / 2, y: 0 },
+      from: 'top',
       colors: ['#ffc233', '#ff7a2f', '#ff3d6e', '#b45cff'] as const,
-      work,
+      tune: SWEEP_TUNE,
+      work: Promise.resolve(),
       change,
-    }
-
-    if (!sweepPage(sweepOptions)) {
-      change()
-    }
+    })
+    if (!swept) change()
   }
 
   return {
     t,
-    ariaLabel: t(dark ? 'settings.themeLight' : 'settings.themeDark'),
-    sunClassName: cn('absolute transition-all duration-500', dark && '-rotate-90 scale-0 opacity-0'),
-    moonClassName: cn('absolute transition-all duration-500', !dark && 'rotate-90 scale-0 opacity-0'),
-    handleToggle,
+    currentLabel: pickerLabel(options, theme),
+    themeGroups: pickerGroups(options, theme, handleSelect),
   }
 }
 

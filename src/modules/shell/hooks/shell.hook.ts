@@ -8,6 +8,7 @@ import { startReminderEngine } from '#/modules/notifications/utils/reminder-engi
 import { initSettings, settingsStore } from '#/modules/settings/stores/settings.store'
 import { appStore } from '#/modules/shell/stores/shell.store'
 import { t } from '#/modules/shell/utils/i18n'
+import { applyDark, msToNextSwitch, resolveDark } from '#/modules/shell/utils/theme'
 
 const useClientBootstrap = () => {
   const { hideSplashScreen } = useSplashScreen()
@@ -39,14 +40,37 @@ const useApplyTheme = () => {
   const theme = useSelector(settingsStore, (s) => s.theme)
   const { setSplashTheme } = useSplashScreen()
   useEffect(() => {
-    // The splash runs before the app; it reads this saved choice on the next launch.
-    setSplashTheme(theme === 'system' ? 'auto' : theme)
-    const media = matchMedia('(prefers-color-scheme: dark)')
-    const apply = () =>
-      document.documentElement.classList.toggle('dark', theme === 'dark' || (theme === 'system' && media.matches))
+    const apply = () => {
+      const dark = resolveDark(theme)
+      applyDark(dark)
+      // The splash runs before the app; it reads this saved choice on the next launch.
+      setSplashTheme(theme === 'system' ? 'auto' : dark ? 'dark' : 'light')
+    }
     apply()
+    const media = matchMedia('(prefers-color-scheme: dark)')
     media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
+    // Scheduled: flip at 6:00 / 19:00, and re-check on return (a timer sleeps with a backgrounded app).
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const plan = () => {
+      clearTimeout(timer)
+      if (theme !== 'schedule') return
+      timer = setTimeout(() => {
+        apply()
+        plan()
+      }, msToNextSwitch() + 1000)
+    }
+    plan()
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return
+      apply()
+      plan()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      media.removeEventListener('change', apply)
+      document.removeEventListener('visibilitychange', onVisible)
+      clearTimeout(timer)
+    }
   }, [theme, setSplashTheme])
 }
 
