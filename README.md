@@ -19,6 +19,7 @@ data stays in IndexedDB on your device.
 
 - **داشبورد خانه** — ویجت‌های تاریخ، افزودن سریع، معوق، امروز، روزهای آینده و بازی‌ها؛ قابل جابه‌جایی، حذف و
   تغییر اندازه (کوچک، متوسط، بزرگ).
+- **روز من** — همهٔ کارهای امروز و معوق (قسط، آبیاری، آب‌پاشی، یادآور) در یک فهرست؛ ثبت با یک لمس، بازگردانی، پیشرفت روز و هفتهٔ پیش رو.
 - **اقساط** — مبلغ، روز سررسید در ماه شمسی، تعداد کل و پرداخت‌شده، یادآوری چند روز قبل از سررسید، برچسب،
   یادداشت و تاریخچهٔ پرداخت‌ها. روز ۳۱ در ماه‌های ۳۰ روزه خودکار به آخر ماه می‌رود.
 - **گیاهان** — عکس گیاه، فاصلهٔ آبیاری بر حسب روز، ثبت آبیاری با یک لمس و تاریخچهٔ آبیاری.
@@ -27,8 +28,7 @@ data stays in IndexedDB on your device.
 - **بازی‌ها** — چهارده بازی آفلاین در حالت تمام‌صفحه: ماجراجویی سه‌بعدی «جزیرهٔ فراموش‌شده»، دوندهٔ سه‌بعدی، مار، بلوک‌ریز، آجرشکن، کرم شب‌تاب،
   باران شهاب، سه‌تایی (صد مرحله)، ادغام اعداد، سودوکو (سه سطح، هر کدام هزار مرحله)، مین‌یاب، کارت حافظه،
   رنگ‌چین و چهار در یک ردیف. امتیازها روی دستگاه ذخیره می‌شوند.
-- **ظاهر** — تم روشن، تیره یا هماهنگ با سیستم؛ نمای فهرستی یا شبکه‌ای؛ جلوهٔ شیشه‌ای (Liquid Glass) با
-  جنس و پارامترهای قابل تنظیم؛ انیمیشن جابه‌جایی صفحه‌ها (View Transitions) قابل خاموش‌کردن.
+- **ظاهر** — تم روشن، تیره یا هماهنگ با سیستم؛ نمای فهرستی یا شبکه‌ای؛ انیمیشن جابه‌جایی صفحه‌ها (View Transitions) قابل خاموش‌کردن.
 - **پشتیبان‌گیری** — خروجی و ورودی JSON؛ پیش از جایگزینی، از داده‌های فعلی خودکار نسخهٔ پشتیبان گرفته می‌شود.
 - **به‌روزرسانی** — وقتی نسخهٔ تازه منتشر شود، برنامه خبر می‌دهد و فهرست تغییرات را از روی commitها نشان می‌دهد.
 
@@ -45,12 +45,13 @@ data stays in IndexedDB on your device.
 | Area          | What it does                                                                                                                                                                                                                                           |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Dashboard     | Widgets for date, quick add, overdue, today, upcoming and games; reorder, hide and resize (mini / small / large).                                                                                                                                      |
+| My day        | One checklist of everything due (installments, watering, misting, reminders): complete in one tap, undo, daily progress, the week ahead.                                                                                                               |
 | Installments  | Amount, Jalali due day, total and paid counts, reminders N days before, tags, notes, payment history.                                                                                                                                                  |
 | Plants        | Photo (downscaled JPEG stored as a data URL), watering and optional misting schedules, one-tap logging, back-dated entries, care history.                                                                                                              |
 | Reminders     | One-off, daily, weekly or monthly; snooze (15 min, 1 h, tomorrow); completion and snooze history.                                                                                                                                                      |
 | Notifications | In-app checks while open; optional Web Push relay for on-time delivery while closed; bell on Home with notification history and clear badge.                                                                                                           |
 | Games         | 14 offline games (The Forgotten Island 3D adventure, 3D runner, snake, blocks, breakout, firefly, meteor, match-3 with 100 levels, merge, sudoku with 3 × 1000 levels, minesweeper, memory, water sort, connect four), full-screen, local high scores. |
-| Appearance    | System / light / dark theme, list or grid views, adjustable Liquid Glass effect, optional page transitions.                                                                                                                                            |
+| Appearance    | System / light / dark theme, list or grid views, optional page transitions.                                                                                                                                                                            |
 | Data          | JSON export / import, persistent-storage request, storage usage card.                                                                                                                                                                                  |
 | Updates       | Prompt-based service worker update with release notes generated from recent commits.                                                                                                                                                                   |
 
@@ -78,7 +79,7 @@ TanStack Store · tanstack-fetch · shadcn/ui on Radix (RTL) · Tailwind 4 · Mo
 ## Layout
 
 ```
-src/routes/                 file routes: /, /installments, /plants, /reminders, /settings, /games/*
+src/routes/                 file routes: /, /today, /installments, /plants, /reminders, /settings, /games/*
 src/components/<name>/      shared UI primitives (shadcn-based): index.tsx · *.styles.ts · *.types.ts · *.hook.ts
 src/modules/<module>/       one folder per feature, each with the same shape:
   apis/                     data access (IndexedDB repositories, network)
@@ -100,12 +101,13 @@ Modules:
 | `shell`         | App shell, bottom navigation, theme script, dialogs, swipe rows, update prompt, date/number formatting |
 | `database`      | IndexedDB schema, append-only migrations, connection, live-query hook                                  |
 | `dashboard`     | Home view, widgets, agenda (overdue / today / upcoming)                                                |
+| `today`         | "My day" page and Home widget: complete/undo tasks, done-today log, progress                           |
 | `installments`  | Installments, payments and their Jalali schedule                                                       |
 | `plants`        | Plants, watering log and schedule                                                                      |
 | `reminders`     | Reminders, recurrence, snooze and history                                                              |
 | `notifications` | Reminder engine, notification ledger and history, push sync                                            |
 | `account`       | Google sign-in, account sync engine, family sharing                                                    |
-| `settings`      | Settings store, backup import/export, theme, glass, transitions, storage cards                         |
+| `settings`      | Settings store, backup import/export, theme, transitions, storage cards                                |
 | `games`         | Game catalog, game views, boards, scores and sound effects                                             |
 
 Import alias: `#/…` maps to `src/…` (see `package.json` → `imports`).

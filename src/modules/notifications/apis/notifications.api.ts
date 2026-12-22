@@ -1,5 +1,6 @@
 import { createFetch } from 'tanstack-fetch'
 import type { PermissionStatus, AppNotification } from '#/modules/notifications/types'
+import { dirOf, getLanguage } from '#/modules/shell/utils/i18n'
 import { addHistory } from '#/modules/notifications/utils/notification-history'
 
 const permissionStatus = (): PermissionStatus => {
@@ -18,8 +19,8 @@ const showNotification = async (n: AppNotification) => {
     tag: n.tag,
     icon,
     badge: icon,
-    lang: 'fa',
-    dir: 'rtl',
+    lang: getLanguage(),
+    dir: dirOf(getLanguage()),
     data: { url: `${import.meta.env.BASE_URL}${n.path.replace(/^\//, '')}` },
   }
   // History is a convenience; failing to record it must not block the notification.

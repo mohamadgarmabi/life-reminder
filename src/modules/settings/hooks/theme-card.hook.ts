@@ -1,6 +1,5 @@
 import { useSelector } from '@tanstack/react-store'
 import { flushSync } from 'react-dom'
-import { sweepPage } from '#/components/liquid-glass/glass-sweep'
 import { settingsStore, updateSettings } from '#/modules/settings/stores/settings.store'
 import type { Settings, SettingsPickerOption } from '#/modules/settings/types'
 import { pickerGroups, pickerLabel } from '#/modules/settings/utils/settings-picker'
@@ -9,23 +8,18 @@ import { applyDark, resolveDark } from '#/modules/shell/utils/theme'
 
 type Theme = Settings['theme']
 
-/** A quick wave sliding from the top edge down: about a second end to end. */
-const SWEEP_TUNE = {
-  gather: 120,
-  beat: 0,
-  hold: 0.4,
-  strike: 0.6,
-  snap: 140,
-  letGo: 120,
-  wave: {
-    anticipation: 0.05,
-    travel: 0.85,
-    linger: -0.2,
-    rimFade: 0.6,
-    hairlineLinger: 0.1,
-    hairlineFade: 0.5,
-    particleLife: 0.6,
-  },
+/** Wipes the new theme down over the old one; browsers without View Transitions switch at once. */
+const reveal = (change: () => void) => {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change()
+  void document
+    .startViewTransition(change)
+    .ready.then(() =>
+      document.documentElement.animate(
+        { clipPath: ['inset(0 0 100% 0)', 'inset(0)'] },
+        { duration: 450, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', pseudoElement: '::view-transition-new(root)' },
+      ),
+    )
+    .catch(() => undefined) // skipped (e.g. tab hidden): the theme has changed anyway
 }
 
 const useThemeCard = () => {
@@ -47,17 +41,9 @@ const useThemeCard = () => {
       applyDark(dark)
       flushSync(() => updateSettings({ theme: next }))
     }
-    // Only a real light/dark flip gets the sweep.
-    if (dark === resolveDark(theme)) return change()
-    const swept = sweepPage({
-      at: { x: innerWidth / 2, y: 0 },
-      from: 'top',
-      colors: ['#ffc233', '#ff7a2f', '#ff3d6e', '#b45cff'] as const,
-      tune: SWEEP_TUNE,
-      work: Promise.resolve(),
-      change,
-    })
-    if (!swept) change()
+    // Only a real light/dark flip is animated.
+    if (dark === resolveDark(theme)) change()
+    else reveal(change)
   }
 
   return {

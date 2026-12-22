@@ -31,7 +31,19 @@ const settingsSchema = z.object({
   /** Home screen widgets in display order; mini = quarter row, small = half, large = full width. */
   widgets: z.array(
     z.object({
-      id: z.enum(['dollar', 'gold', 'date', 'quick', 'overdue', 'today', 'upcoming', 'games', 'plants', 'plans']),
+      id: z.enum([
+        'focus',
+        'dollar',
+        'gold',
+        'date',
+        'quick',
+        'overdue',
+        'today',
+        'upcoming',
+        'games',
+        'plants',
+        'plans',
+      ]),
       size: z.enum(['mini', 'small', 'large']),
     }),
   ),
@@ -53,6 +65,7 @@ const DEFAULT_SETTINGS: Settings = {
   googleSession: null,
   views: { installments: 'list', reminders: 'list', plants: 'grid' },
   widgets: [
+    { id: 'focus', size: 'large' },
     { id: 'dollar', size: 'small' },
     { id: 'gold', size: 'small' },
     { id: 'date', size: 'small' },
@@ -66,10 +79,20 @@ const DEFAULT_SETTINGS: Settings = {
   ],
 }
 
+/** Keeps every saved value that is still valid; one bad value must not reset the rest (it would also sign the user out). */
+const parseSettings = (saved: unknown): Settings => {
+  if (typeof saved !== 'object' || saved === null) return DEFAULT_SETTINGS
+  const valid = Object.entries(settingsSchema.shape).flatMap(([key, schema]) => {
+    const parsed = schema.safeParse((saved as Record<string, unknown>)[key])
+    return parsed.success ? [[key, parsed.data]] : []
+  })
+  return { ...DEFAULT_SETTINGS, ...(Object.fromEntries(valid) as Partial<Settings>) }
+}
+
 const load = (): Settings => {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
-    if (raw) return { ...DEFAULT_SETTINGS, ...settingsSchema.partial().parse(JSON.parse(raw)) }
+    if (raw) return parseSettings(JSON.parse(raw))
   } catch {
     // Unreadable preferences fall back to defaults; they hold no personal data.
   }
@@ -95,4 +118,4 @@ const initSettings = () => {
 
 const updateSettings = (patch: Partial<Settings>) => settingsStore.setState((s) => ({ ...s, ...patch }))
 
-export { settingsSchema, SETTINGS_KEY, DEFAULT_SETTINGS, settingsStore, initSettings, updateSettings }
+export { settingsSchema, SETTINGS_KEY, DEFAULT_SETTINGS, parseSettings, settingsStore, initSettings, updateSettings }

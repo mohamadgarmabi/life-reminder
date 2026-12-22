@@ -1,4 +1,4 @@
-import { Check, Droplets, History, MoreVertical, Pencil, SprayCan, Sprout } from 'lucide-react'
+import { Check, Droplets, History, MoreVertical, Pencil, SprayCan, Sprout, Trash2 } from 'lucide-react'
 import { SwipeRow } from '#/modules/shell/components/swipe-row'
 import { Button } from '#/components/button'
 import { Card, CardContent } from '#/components/card'
@@ -82,6 +82,7 @@ const PlantCard = ({ plant, today, onEdit, onHistory, onDelete }: PlantCardProps
                   { label: t('plants.history'), icon: <History />, onSelect: onHistory },
                 ],
               },
+              { items: [{ label: t('plants.delete'), icon: <Trash2 />, onSelect: onDelete, destructive: true }] },
             ]}
           />
         </div>

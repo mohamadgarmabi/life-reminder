@@ -11,12 +11,13 @@ const useAgendaWidget = ({ items, now, danger, size, titleKey, emptyKey }: Agend
   const perPage = size === 'large' ? MAX_ROWS : 1
   const hidden = items.length - perPage
   const rows = items.map((item) => {
-    const { icon, to, label } = KIND[item.kind]
+    const { icon, to, label, tone } = KIND[item.kind]
     return {
       key: item.key,
       title: item.title,
       Icon: icon,
       to,
+      iconClassName: cn('rounded-lg p-2', tone),
       subtitle: item.installment
         ? `${label} · ${formatMoney(item.installment.amount, item.installment.currency)}`
         : label,

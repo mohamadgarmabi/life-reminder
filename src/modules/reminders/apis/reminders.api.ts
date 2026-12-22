@@ -91,6 +91,27 @@ const reminderRepo = {
     return true
   },
 
+  /** Takes back a `complete`; `before` is the reminder as it was before it. */
+  undoComplete: async (before: Reminder, occurrenceAt: string) => {
+    const db = await getDb()
+    const tx = db.transaction(['reminders', 'reminderEvents'], 'readwrite')
+    const current = reminderSchema.safeParse(await tx.objectStore('reminders').get(before.id))
+    // Deleted or rescheduled since: there is nothing sensible to restore.
+    if (!current.success || current.data.scheduledAt !== before.scheduledAt) {
+      abortTx(tx)
+      return
+    }
+    const { isCompleted, completedThrough, snoozedUntil } = before
+    await tx
+      .objectStore('reminders')
+      .put({ ...current.data, isCompleted, completedThrough, snoozedUntil, updatedAt: nowIso() })
+    const events = tx.objectStore('reminderEvents')
+    for (const e of await events.index('byReminder').getAll(before.id))
+      if (e.type === 'completed' && e.occurrenceAt === occurrenceAt) await events.delete(e.id)
+    await tx.done
+    notifyDbChange()
+  },
+
   snooze: async (id: string, until: Date, now: Date = new Date()) => {
     const db = await getDb()
     const tx = db.transaction(['reminders', 'reminderEvents'], 'readwrite')

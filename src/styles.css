@@ -1,63 +1,66 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import '@fontsource-variable/vazirmatn';
-@import 'react-lazy-load-image-component/src/effects/blur.css';
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --radius: 0.75rem;
-  /* iOS neutral: grouped grey background, white cards, blue brand accent. */
-  --background: oklch(0.966 0.003 286); /* #F2F2F7 */
-  --foreground: oklch(0 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0 0 0);
-  --primary: #3291ff;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.47 0.01 286 / 0.12); /* iOS tertiary fill */
-  --secondary-foreground: oklch(0 0 0);
-  --muted: oklch(0.47 0.01 286 / 0.08);
-  --muted-foreground: oklch(0.52 0.008 286); /* #6E6E73, 5:1 on white */
-  --accent: oklch(0 0 0 / 0.05);
-  --accent-foreground: oklch(0 0 0);
+  /* Teal brand, apricot secondary; backgrounds and neutrals stay plain so they stand out. */
+  --background: #ffffff; /* keep in sync with THEME_COLORS (theme.ts) and vite.config.ts */
+  --foreground: #16181d;
+  --card: #f4f5f7;
+  --card-foreground: #16181d;
+  --popover: #ffffff;
+  --popover-foreground: #16181d;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --secondary: #ffe0c7;
+  --secondary-foreground: #7a3310;
+  --fill: oklch(0.45 0.01 260 / 0.12); /* neutral track or tile */
+  --muted: oklch(0.45 0.01 260 / 0.08);
+  --muted-foreground: #5f6570;
+  --accent: oklch(0.45 0.01 260 / 0.08);
+  --accent-foreground: #16181d;
   --destructive: oklch(0.55 0.22 27); /* #D70015 */
   --destructive-foreground: oklch(1 0 0);
   --warning: oklch(0.6 0.15 55);
-  --border: oklch(0.33 0.01 286 / 0.14); /* hairline separator */
-  --input: oklch(0.33 0.01 286 / 0.14);
-  --ring: oklch(0.55 0 0);
+  --success: oklch(0.6 0.15 150);
+  --border: oklch(0.35 0.01 260 / 0.14); /* hairline separator */
+  --input: oklch(0.35 0.01 260 / 0.14);
+  --ring: #0f766e;
 
   /* Floating material (menus, sheets, tab bar); cards stay flat. */
-  --material-shadow: 0 0 0 0.5px oklch(0 0 0 / 0.06), 0 8px 28px -6px oklch(0 0 0 / 0.14);
-  --field: oklch(0.47 0.01 286 / 0.08);
+  --material-shadow: 0 0 0 0.5px oklch(0.3 0.01 260 / 0.08), 0 8px 28px -6px oklch(0.3 0.01 260 / 0.2);
+  --field: oklch(0.45 0.01 260 / 0.08);
 }
 
 .dark {
-  --background: oklch(0 0 0);
-  --foreground: oklch(1 0 0);
-  --card: oklch(0.22 0.003 286); /* #1C1C1E */
-  --card-foreground: oklch(1 0 0);
-  --popover: oklch(0.27 0.004 286); /* #2C2C2E */
-  --popover-foreground: oklch(1 0 0);
-  --primary: #3291ff;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.6 0.01 286 / 0.24);
-  --secondary-foreground: oklch(1 0 0);
-  --muted: oklch(0.6 0.01 286 / 0.16);
-  --muted-foreground: oklch(0.69 0.008 286); /* #98989F */
-  --accent: oklch(1 0 0 / 0.08);
-  --accent-foreground: oklch(1 0 0);
+  --background: #000000;
+  --foreground: #f3f4f6;
+  --card: #17181b;
+  --card-foreground: #f3f4f6;
+  --popover: #232529;
+  --popover-foreground: #f3f4f6;
+  --primary: #2dd4bf; /* readable as text, so filled buttons take dark ink */
+  --primary-foreground: #04211d;
+  --secondary: #4a2d1b;
+  --secondary-foreground: #ffcfa8;
+  --fill: oklch(0.75 0.01 260 / 0.14);
+  --muted: oklch(0.75 0.01 260 / 0.1);
+  --muted-foreground: #9ca3ae;
+  --accent: oklch(0.85 0.01 260 / 0.1);
+  --accent-foreground: #f3f4f6;
   --destructive: oklch(0.68 0.2 25); /* #FF453A */
   --destructive-foreground: oklch(1 0 0);
   --warning: oklch(0.8 0.15 70);
-  --border: oklch(1 0 0 / 0.1);
-  --input: oklch(1 0 0 / 0.1);
-  --ring: #3291ff;
+  --success: oklch(0.72 0.18 150);
+  --border: oklch(0.9 0.01 260 / 0.12);
+  --input: oklch(0.9 0.01 260 / 0.12);
+  --ring: #2dd4bf;
 
-  --material-shadow: 0 0 0 0.5px oklch(1 0 0 / 0.08), 0 8px 28px -6px oklch(0 0 0 / 0.6);
-  --field: oklch(0.6 0.01 286 / 0.16);
+  --material-shadow: 0 0 0 0.5px oklch(0.9 0.01 260 / 0.1), 0 8px 28px -6px oklch(0 0 0 / 0.6);
+  --field: oklch(0.75 0.01 260 / 0.1);
 }
 
 /* Flat surface: cards, tiles. */
@@ -66,55 +69,62 @@
   box-shadow: 0 0 0 0.5px var(--border);
 }
 
-/* Soft moving colour behind the dashboard's glass widgets. */
-.dashboard-ambient {
+/* Toasts: newest in front, older ones peek out above it; hovering or focusing fans the stack out. */
+.app-toast-region {
+  position: fixed;
+  z-index: 60;
+  /* The region is a native popover: undo the browser's popover box (centred, shrink-to-fit, bordered, clipped). */
+  inset: auto 1rem auto;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  background: none;
+  width: auto;
+  translate: none; /* the library centres with left: 50% + translate; here the insets do it */
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem + var(--keyboard-inset, 0px));
+  height: var(--toast-front-height);
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.app-toast-region[data-expanded] {
+  height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * 8px);
+}
+.app-toast {
+  --y: calc(var(--toast-index) * -8px);
   position: absolute;
-  z-index: -1;
-  inset: -1.5rem -1rem 0;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: calc(100 - var(--toast-index));
+  height: var(--toast-height);
   overflow: hidden;
-  pointer-events: none;
+  user-select: none;
+  translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
+  scale: calc(1 - var(--toast-index) * 0.04);
+  transition:
+    translate 280ms cubic-bezier(0.32, 0.72, 0, 1),
+    scale 280ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 180ms ease-out;
 }
-.dashboard-ambient__orb {
-  position: absolute;
-  width: clamp(13rem, 58vw, 25rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  filter: blur(56px);
-  opacity: 0.34;
-  will-change: transform;
+.app-toast:not([data-front], [data-expanded]) {
+  height: var(--toast-front-height);
 }
-.dashboard-ambient__orb--one {
-  top: 2rem;
-  inset-inline-start: -4rem;
-  background: radial-gradient(circle, #60a5fa 0%, #818cf8 42%, transparent 72%);
-  animation: dashboard-aurora-one 19s ease-in-out infinite alternate;
+.app-toast[data-expanded] {
+  --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * 8px));
+  scale: 1;
 }
-.dashboard-ambient__orb--two {
-  top: 15rem;
-  inset-inline-end: -5rem;
-  background: radial-gradient(circle, #f472b6 0%, #c084fc 44%, transparent 72%);
-  animation: dashboard-aurora-two 23s ease-in-out infinite alternate;
+.app-toast[data-swiping] {
+  transition: none;
 }
-.dashboard-ambient__orb--three {
-  top: 34rem;
-  inset-inline-start: 18%;
-  background: radial-gradient(circle, #34d399 0%, #22d3ee 44%, transparent 72%);
-  animation: dashboard-aurora-three 27s ease-in-out infinite alternate;
+.app-toast[data-starting-style] {
+  --y: 1rem;
 }
-.dark .dashboard-ambient__orb {
-  opacity: 0.3;
-}
-@keyframes dashboard-aurora-one {
-  to { transform: translate3d(5rem, 3rem, 0) scale(1.13); }
-}
-@keyframes dashboard-aurora-two {
-  to { transform: translate3d(-4rem, 5rem, 0) scale(0.9); }
-}
-@keyframes dashboard-aurora-three {
-  to { transform: translate3d(3rem, -4rem, 0) scale(1.18); }
+.app-toast:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-ambient__orb { animation: none; }
+  .app-toast {
+    transition: opacity 180ms ease-out;
+  }
 }
 
 /* SwipeRow surfaces: no grey flash on tap. */
@@ -140,6 +150,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-fill: var(--fill);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
@@ -147,6 +158,7 @@
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-warning: var(--warning);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -214,11 +226,11 @@
 }
 
 /* Page transitions (router defaultViewTransition). The tab bar and its fade keep their own names so they stay put. */
-/* Named only during a transition, so the bar is not a separate view-transition layer the rest of the time. */
+/* Named only during a transition, so they are not separate view-transition layers the rest of the time. */
 :root:active-view-transition .vt-tab-bar {
   view-transition-name: tab-bar;
 }
-.vt-tab-fade {
+:root:active-view-transition .vt-tab-fade {
   view-transition-name: tab-fade;
 }
 /* Shown live, no crossfade: otherwise a ghost of the old drop lingers while the new one slides. */

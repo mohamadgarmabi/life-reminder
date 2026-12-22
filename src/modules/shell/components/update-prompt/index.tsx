@@ -11,7 +11,7 @@ const UpdatePrompt = () => {
     <Drawer open={open} onOpenChange={handleOpenChange}>
       <DrawerContent>
         <DrawerHeader className="items-center pt-4 text-center">
-          <div className="mb-1 rounded-full bg-secondary p-3">
+          <div className="mb-1 rounded-full bg-primary/12 p-3 text-primary">
             <Sparkles className="size-6" aria-hidden />
           </div>
           <DrawerTitle>{t('shell.update.title')}</DrawerTitle>
@@ -49,4 +49,4 @@ const UpdatePrompt = () => {
   )
 }
 
-export { UpdatePrompt }
+export default UpdatePrompt

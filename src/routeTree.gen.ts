@@ -15,6 +15,7 @@ import { Route as PlansRouteImport } from './routes/plans'
 import { Route as PlantsRouteImport } from './routes/plants'
 import { Route as RemindersRouteImport } from './routes/reminders'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TodayRouteImport } from './routes/today'
 import { Route as GamesIndexRouteImport } from './routes/games.index'
 import { Route as GamesGameIdRouteImport } from './routes/games.$gameId'
 import { Route as GamesMatch3RouteImport } from './routes/games.match3'
@@ -50,6 +51,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TodayRoute = TodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GamesIndexRoute = GamesIndexRouteImport.update({
   id: '/games/',
   path: '/games/',
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/plants': typeof PlantsRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
+  '/today': typeof TodayRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/games/match3': typeof GamesMatch3Route
   '/games/sudoku': typeof GamesSudokuRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/plants': typeof PlantsRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
+  '/today': typeof TodayRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/games/match3': typeof GamesMatch3Route
   '/games/sudoku': typeof GamesSudokuRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/plants': typeof PlantsRoute
   '/reminders': typeof RemindersRoute
   '/settings': typeof SettingsRoute
+  '/today': typeof TodayRoute
   '/games/$gameId': typeof GamesGameIdRoute
   '/games/match3': typeof GamesMatch3Route
   '/games/sudoku': typeof GamesSudokuRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/plants'
     | '/reminders'
     | '/settings'
+    | '/today'
     | '/games/$gameId'
     | '/games/match3'
     | '/games/sudoku'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/plants'
     | '/reminders'
     | '/settings'
+    | '/today'
     | '/games/$gameId'
     | '/games/match3'
     | '/games/sudoku'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/plants'
     | '/reminders'
     | '/settings'
+    | '/today'
     | '/games/$gameId'
     | '/games/match3'
     | '/games/sudoku'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   PlantsRoute: typeof PlantsRoute
   RemindersRoute: typeof RemindersRoute
   SettingsRoute: typeof SettingsRoute
+  TodayRoute: typeof TodayRoute
   GamesGameIdRoute: typeof GamesGameIdRoute
   GamesMatch3Route: typeof GamesMatch3Route
   GamesSudokuRoute: typeof GamesSudokuRoute
@@ -204,6 +217,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/today': {
+      id: '/today'
+      path: '/today'
+      fullPath: '/today'
+      preLoaderRoute: typeof TodayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/games/': {
       id: '/games/'
       path: '/games'
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlantsRoute: PlantsRoute,
   RemindersRoute: RemindersRoute,
   SettingsRoute: SettingsRoute,
+  TodayRoute: TodayRoute,
   GamesGameIdRoute: GamesGameIdRoute,
   GamesMatch3Route: GamesMatch3Route,
   GamesSudokuRoute: GamesSudokuRoute,

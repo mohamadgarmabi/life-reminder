@@ -51,8 +51,8 @@ const pwa = VitePWA({
     scope: base,
     display: 'standalone',
     orientation: 'any', // games can be played in landscape
-    background_color: '#f2f2f7',
-    theme_color: '#f2f2f7',
+    background_color: '#ffffff',
+    theme_color: '#ffffff',
     icons: [
       { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
       { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -96,7 +96,7 @@ const pwa = VitePWA({
 
 const logo = readFileSync('public/favicon.svg', 'utf8')
 const splash = viteSplashScreen({
-  // Dark splash shows the inverted icon (white tile, black bell) so it stands out on black.
+  // Dark splash shows the inverted icon (white tile, black bell) so it stands out on the dark background.
   logo: {
     light: logo,
     dark: logo.replace('fill="#000"', 'fill="#fff"').replace('stroke="#fff"', 'stroke="#000"'),
@@ -110,11 +110,11 @@ const splash = viteSplashScreen({
   },
   animation: 'fade',
   theme: {
-    light: { background: '#f2f2f7', color: '#000000' },
-    dark: { background: '#000000', color: '#ffffff' },
+    light: { background: '#ffffff', color: '#16181d' },
+    dark: { background: '#000000', color: '#f3f4f6' },
   },
   waitUntilReady: true, // hidden by the root route once the database is open
-  minDuration: 700,
+  minDuration: 200, // only long enough not to flicker; the app hides it as soon as it is ready
   respectReducedMotion: true,
 })
 const injectSplash = (html: string) => {

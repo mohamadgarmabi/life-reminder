@@ -32,10 +32,7 @@ const Summary = () => {
       <p className="text-sm text-muted-foreground">{t('adventure.summary.body')}</p>
       <dl className="flex gap-2">
         {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="flex min-w-0 flex-1 flex-col items-center rounded-2xl bg-secondary/70 px-2 py-2"
-          >
+          <div key={stat.label} className="flex min-w-0 flex-1 flex-col items-center rounded-2xl bg-fill px-2 py-2">
             <dt className="text-[11px] text-muted-foreground">{stat.label}</dt>
             <dd className="text-lg leading-tight font-bold tabular-nums">{stat.value}</dd>
           </div>

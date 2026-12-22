@@ -1,6 +1,6 @@
 import { t, type MessageKey } from '#/modules/shell/utils/i18n'
 import { useState } from 'react'
-import { toast } from '#/components/liquid-glass'
+import { toast } from '#/components/toast'
 import { formatDate, formatDateLong, formatMoney, relativeDay, toLocalDigits } from '#/modules/shell/utils/format'
 import { installmentRepo } from '#/modules/installments/apis/installments.api'
 import type { InstallmentCardProps, InstallmentStatus } from '#/modules/installments/types'

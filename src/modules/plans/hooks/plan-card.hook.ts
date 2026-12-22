@@ -1,4 +1,4 @@
-import { toast } from '#/components/liquid-glass'
+import { toast } from '#/components/toast'
 import { formatJalaliYear } from '#/modules/shell/utils/format'
 import { t } from '#/modules/shell/utils/i18n'
 import { planRepo } from '#/modules/plans/apis/plans.api'

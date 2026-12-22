@@ -7,7 +7,7 @@ const DARK_FROM = 19
 const LIGHT_FROM = 6
 
 /** Page colour per mode; the status bar (theme-color) matches it. */
-const THEME_COLORS = { light: '#f2f2f7', dark: '#000000' } as const
+const THEME_COLORS = { light: '#ffffff', dark: '#000000' } as const
 
 const isNight = (date: Date) => date.getHours() >= DARK_FROM || date.getHours() < LIGHT_FROM
 

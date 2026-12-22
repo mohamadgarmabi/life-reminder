@@ -1,7 +1,7 @@
 import type { Installment } from '#/modules/installments/types'
 import { nextPayment } from '#/modules/installments/utils/schedule'
 import type { Plant } from '#/modules/plants/types'
-import { nextWateringDate } from '#/modules/plants/utils/schedule'
+import { nextMistingDate, nextWateringDate } from '#/modules/plants/utils/schedule'
 import type { Reminder } from '#/modules/reminders/types'
 import { dueAt } from '#/modules/reminders/utils/schedule'
 import { addDaysIso, toIsoDate } from '#/modules/shell/utils/dates'
@@ -26,11 +26,13 @@ const buildAgenda = (
       })
   }
   for (const p of data.plants) {
-    items.push({ key: `p:${p.id}`, kind: 'plant', title: p.name, day: nextWateringDate(p), at: null })
+    items.push({ key: `p:${p.id}`, kind: 'plant', title: p.name, day: nextWateringDate(p), at: null, plant: p })
+    const mist = nextMistingDate(p)
+    if (mist) items.push({ key: `m:${p.id}`, kind: 'mist', title: p.name, day: mist, at: null, plant: p })
   }
   for (const r of data.reminders) {
     const at = dueAt(r)
-    if (at) items.push({ key: `r:${r.id}`, kind: 'reminder', title: r.title, day: toIsoDate(at), at })
+    if (at) items.push({ key: `r:${r.id}`, kind: 'reminder', title: r.title, day: toIsoDate(at), at, reminder: r })
   }
 
   const today = toIsoDate(now)

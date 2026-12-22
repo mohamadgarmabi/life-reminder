@@ -8,7 +8,7 @@ import { Button } from '#/components/button'
 import { Card, CardContent } from '#/components/card'
 import { Progress } from '#/components/progress'
 import { Select } from '#/components/select'
-import { GlassTabs } from '#/components/liquid-glass'
+import { SegmentedTabs } from '#/components/segmented-tabs'
 import { PlanCard } from '#/modules/plans/components/plan-card'
 import { PlanForm } from '#/modules/plans/components/plan-form'
 import { PlanTutor } from '#/modules/plans/components/plan-tutor'
@@ -63,9 +63,8 @@ const PlansView = () => {
         }
       >
         {hasItems && (
-          <GlassTabs
+          <SegmentedTabs
             aria-label={t('plans.title')}
-            size="sm"
             value={filter}
             onValueChange={handleFilterChange}
             options={filters}

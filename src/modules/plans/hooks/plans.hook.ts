@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { getYear } from 'date-fns-jalali'
-import { toast } from '#/components/liquid-glass'
+import { toast } from '#/components/toast'
 import { useLiveQuery } from '#/modules/database/hooks/database.hook'
 import { isAiAvailable } from '#/modules/shell/apis/ai.api'
 import { formatJalaliYear, toLocalDigits } from '#/modules/shell/utils/format'

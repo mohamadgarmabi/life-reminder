@@ -10,19 +10,45 @@ import { appStore } from '#/modules/shell/stores/shell.store'
 import { t } from '#/modules/shell/utils/i18n'
 import { applyDark, msToNextSwitch, resolveDark } from '#/modules/shell/utils/theme'
 
+/** Runs `task` once the first screen has rendered and the browser is idle (Safari has no requestIdleCallback). */
+const whenIdle = (task: () => void) => {
+  if (typeof requestIdleCallback !== 'function') {
+    const id = setTimeout(task, 500)
+    return () => clearTimeout(id)
+  }
+  const id = requestIdleCallback(task, { timeout: 2000 })
+  return () => cancelIdleCallback(id)
+}
+
+const startBackgroundWork = () => {
+  const stopReminders = startReminderEngine()
+  const stopSync = startSyncEngine()
+  // Ask the browser not to evict our data. Never awaited by the UI: Firefox shows a prompt and settles only on an answer.
+  void navigator.storage
+    ?.persist?.()
+    .catch(() => false)
+    .then((persisted) =>
+      appStore.setState((s) => (s.db.state === 'ready' ? { ...s, db: { state: 'ready', persisted } } : s)),
+    )
+  return () => {
+    stopReminders()
+    stopSync()
+  }
+}
+
 const useClientBootstrap = () => {
   const { hideSplashScreen } = useSplashScreen()
   useEffect(() => {
     initSettings()
+    let unmounted = false
     let stop: (() => void) | undefined
-    let stopSync: (() => void) | undefined
     getDb()
-      .then(async () => {
-        // Ask the browser not to evict our data under storage pressure.
-        const persisted = navigator.storage?.persist ? await navigator.storage.persist().catch(() => false) : null
-        appStore.setState((s) => ({ ...s, db: { state: 'ready', persisted } }))
-        stop = startReminderEngine()
-        stopSync = startSyncEngine()
+      .then(() => {
+        if (unmounted) return
+        appStore.setState((s) => ({ ...s, db: { state: 'ready', persisted: null } }))
+        stop = whenIdle(() => {
+          stop = startBackgroundWork()
+        })
       })
       .catch((e: unknown) => {
         const message = e instanceof Error ? e.message : String(e)
@@ -30,8 +56,8 @@ const useClientBootstrap = () => {
       })
       .finally(hideSplashScreen) // splash is injected into the built shell only (see vite.config)
     return () => {
+      unmounted = true
       stop?.()
-      stopSync?.()
     }
   }, [hideSplashScreen])
 }

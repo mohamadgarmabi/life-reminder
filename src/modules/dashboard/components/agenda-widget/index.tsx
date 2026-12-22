@@ -65,7 +65,7 @@ const AgendaWidget = (props: AgendaWidgetProps) => {
                   to={row.to}
                   className="flex h-12 items-center gap-3 rounded-2xl px-2 transition-colors hover:bg-accent active:bg-accent"
                 >
-                  <span className="rounded-lg bg-secondary p-2 text-foreground">
+                  <span className={row.iconClassName}>
                     <row.Icon className="size-4" aria-hidden />
                   </span>
                   <span className="min-w-0 flex-1">

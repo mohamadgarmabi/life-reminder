@@ -124,7 +124,7 @@ const MergeView = () => {
         dir="ltr"
         role="grid"
         aria-label={t('games.merge.board')}
-        className="@container relative mx-auto aspect-square w-[min(100cqw,100cqh)] touch-none rounded-2xl bg-secondary p-[1.5%] select-none"
+        className="@container relative mx-auto aspect-square w-[min(100cqw,100cqh)] touch-none rounded-2xl bg-fill p-[1.5%] select-none"
         onPointerDown={(e) => (swipe.current = { x: e.clientX, y: e.clientY })}
         onPointerUp={handlePointerUp}
         onPointerCancel={() => (swipe.current = null)}

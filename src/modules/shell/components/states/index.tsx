@@ -48,7 +48,7 @@ const EmptyState = ({
 }) => {
   return (
     <div className="flex flex-col items-center rounded-2xl bg-card px-6 py-10 text-center">
-      <div className="mb-3 rounded-full bg-secondary p-3 text-foreground">
+      <div className="mb-3 rounded-full bg-primary/12 p-3 text-primary">
         <Icon className="size-6" aria-hidden />
       </div>
       <h2 className="font-semibold">{title}</h2>

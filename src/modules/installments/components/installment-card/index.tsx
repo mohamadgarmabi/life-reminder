@@ -1,5 +1,5 @@
 import { t } from '#/modules/shell/utils/i18n'
-import { Check, History, MoreVertical, Pencil } from 'lucide-react'
+import { Check, History, MoreVertical, Pencil, Trash2 } from 'lucide-react'
 import { SwipeRow } from '#/modules/shell/components/swipe-row'
 import { Badge } from '#/components/badge'
 import { Button } from '#/components/button'
@@ -70,6 +70,11 @@ const InstallmentCard = ({ inst, today, period, onEdit, onHistory, onDelete }: I
                   items: [
                     { label: t('installments.card.editAction'), icon: <Pencil />, onSelect: onEdit },
                     { label: t('installments.card.history'), icon: <History />, onSelect: onHistory },
+                  ],
+                },
+                {
+                  items: [
+                    { label: t('installments.card.delete'), icon: <Trash2 />, onSelect: onDelete, destructive: true },
                   ],
                 },
               ]}

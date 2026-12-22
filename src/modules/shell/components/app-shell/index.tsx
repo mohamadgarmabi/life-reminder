@@ -1,11 +1,9 @@
-import { useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { GlassTabs } from '#/components/liquid-glass'
 import { useAppShell } from '#/modules/shell/hooks/app-shell.hook'
 
 const AppShell = ({ children }: { children: ReactNode }) => {
-  const { navItems, navLabel, contentStyle, immersive, activeValue } = useAppShell()
-  const navigate = useNavigate()
+  const { navItems, navLabel, contentStyle, immersive } = useAppShell()
 
   return (
     <>
@@ -25,22 +23,18 @@ const AppShell = ({ children }: { children: ReactNode }) => {
       {!immersive && (
         <nav
           aria-label={navLabel}
-          className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm"
+          className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 mx-auto max-w-md"
         >
-          <GlassTabs
-            aria-label={navLabel}
-            size="lg"
-            value={activeValue}
-            onValueChange={(to) => void navigate({ to })}
-            options={navItems.map(({ to, label, icon: Icon }) => ({
-              value: to,
-              label,
-              icon: <Icon strokeWidth={1.75} aria-hidden />,
-              'aria-label': label,
-            }))}
-            highlightClassName="bg-neutral-200 dark:bg-neutral-700"
-            className="vt-tab-bar w-full justify-between border border-foreground/10 !bg-white/85 dark:!bg-transparent backdrop-blur-xl shadow-[var(--material-shadow)] [&_[role=radio][aria-checked=false]]:text-neutral-600 dark:[&_[role=radio][aria-checked=false]]:text-neutral-400 [&_[role=radio]]:min-w-0 [&_[role=radio]]:flex-1 [&_[role=radio]]:flex-col [&_[role=radio]]:gap-0.5 [&_[role=radio]]:px-0 [&_[role=radio]]:text-[9px] [&_[role=radio]_svg]:size-4"
-          />
+          <ul className="vt-tab-bar flex rounded-3xl bg-popover p-1 shadow-[var(--material-shadow)]">
+            {navItems.map(({ to, label, icon: Icon, isActive, className }) => (
+              <li key={to} className="min-w-0 flex-1">
+                <Link to={to} aria-current={isActive ? 'page' : undefined} className={className}>
+                  <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+                  <span className="max-w-full truncate">{label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
     </>

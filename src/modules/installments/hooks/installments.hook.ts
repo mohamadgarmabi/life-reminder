@@ -1,6 +1,6 @@
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useState } from 'react'
-import { toast } from '#/components/liquid-glass'
+import { toast } from '#/components/toast'
 import { useLiveQuery } from '#/modules/database/hooks/database.hook'
 import { toIsoDate } from '#/modules/shell/utils/dates'
 import { formatMoney, localYear, monthNames, toLocalDigits } from '#/modules/shell/utils/format'

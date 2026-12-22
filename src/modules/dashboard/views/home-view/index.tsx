@@ -12,6 +12,7 @@ import { useDashboard } from '#/modules/dashboard/hooks/dashboard.hook'
 import type { WidgetConfig } from '#/modules/dashboard/types'
 import { AGENDA_WIDGETS } from '#/modules/dashboard/utils/dashboard.constants'
 import { NotificationCenter } from '#/modules/notifications/components/notification-center'
+import { FocusWidget } from '#/modules/today/components/focus-widget'
 import { ErrorState, PageHeader } from '#/modules/shell/components/states'
 import { t } from '#/modules/shell/utils/i18n'
 
@@ -21,6 +22,7 @@ const HomeView = () => {
     dateLabel,
     error,
     agenda,
+    done,
     plants,
     plans,
     summary,
@@ -45,6 +47,7 @@ const HomeView = () => {
     if (id === 'plants')
       return plants ? <PlantsWidget size={size} plants={plants} /> : <Skeleton className="h-full w-full rounded-2xl" />
     if (!agenda) return <Skeleton className="h-full w-full rounded-2xl" />
+    if (id === 'focus') return <FocusWidget size={size} agenda={agenda} done={done} now={now} />
     return <AgendaWidget size={size} items={agenda[id]} now={now} {...AGENDA_WIDGETS[id]} />
   }
 

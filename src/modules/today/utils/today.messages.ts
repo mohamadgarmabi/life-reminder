@@ -1,0 +1,56 @@
+// Keys are prefixed with 'today.' so module dictionaries never collide.
+const fa = {
+  'today.title': 'روز من',
+  'today.back': 'بازگشت به خانه',
+  'today.progress': '{done} از {total} کار انجام شد',
+  'today.progressLabel': 'پیشرفت امروز',
+  'today.percent': '{n}٪',
+  'today.left': '{n} کار مانده',
+  'today.allDone': 'همهٔ کارهای امروز انجام شد. آفرین!',
+  'today.free': 'برای امروز کاری ندارید.',
+  'today.freeHint': 'یک یادآور، گیاه یا قسط اضافه کنید تا اینجا ببینید.',
+  'today.addReminder': 'یادآور جدید',
+  'today.seeAll': 'همه',
+  'today.overdue': 'معوق',
+  'today.today': 'امروز',
+  'today.done': 'انجام‌شده',
+  'today.week': '۷ روز آینده',
+  'today.weekEmpty': 'در هفتهٔ پیش رو موردی نیست.',
+  'today.moneyDue': 'پرداختی تا هفت روز دیگر: {amount}',
+  'today.moneyAnd': ' و ',
+  'today.complete': 'انجام شد: {title}',
+  'today.completedToast': '«{title}» انجام شد.',
+  'today.alreadyDone': 'این مورد قبلاً ثبت شده بود.',
+  'today.undo': 'بازگردانی',
+  'today.failed': 'ثبت نشد. دوباره تلاش کنید.',
+}
+
+const en: Record<keyof typeof fa, string> = {
+  'today.title': 'My day',
+  'today.back': 'Back to home',
+  'today.progress': '{done} of {total} done',
+  'today.progressLabel': "Today's progress",
+  'today.percent': '{n}%',
+  'today.left': '{n} to do',
+  'today.allDone': 'Everything for today is done. Well done!',
+  'today.free': 'Nothing to do today.',
+  'today.freeHint': 'Add a reminder, plant or installment to see it here.',
+  'today.addReminder': 'New reminder',
+  'today.seeAll': 'See all',
+  'today.overdue': 'Overdue',
+  'today.today': 'Today',
+  'today.done': 'Done',
+  'today.week': 'Next 7 days',
+  'today.weekEmpty': 'Nothing in the week ahead.',
+  'today.moneyDue': 'To pay within 7 days: {amount}',
+  'today.moneyAnd': ' and ',
+  'today.complete': 'Mark done: {title}',
+  'today.completedToast': '“{title}” is done.',
+  'today.alreadyDone': 'This was already recorded.',
+  'today.undo': 'Undo',
+  'today.failed': 'Not saved. Please try again.',
+}
+
+const messages = { fa, en }
+
+export default messages

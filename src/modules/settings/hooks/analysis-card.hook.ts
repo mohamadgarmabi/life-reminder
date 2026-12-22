@@ -34,7 +34,7 @@ const useAnalysisCard = () => {
     setError(null)
     setIsAnalyzing(true)
     try {
-      const data = buildAnalysisSnapshot({ ...q.data, agenda, prices, year: getYear(now) }, now)
+      const data = buildAnalysisSnapshot({ ...q.data, agenda, prices: prices ?? null, year: getYear(now) }, now)
       setText(await askAiText({ mode: 'analysis', data }))
     } catch (e) {
       setError(e instanceof Error ? e.message : t('settings.analysis.failed'))

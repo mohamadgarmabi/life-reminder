@@ -9,6 +9,8 @@ import { planRepo } from '#/modules/plans/apis/plans.api'
 import { plantRepo } from '#/modules/plants/apis/plants.api'
 import { reminderRepo } from '#/modules/reminders/apis/reminders.api'
 import { settingsStore, updateSettings } from '#/modules/settings/stores/settings.store'
+import { loadDone } from '#/modules/today/apis/today.api'
+import { toIsoDate } from '#/modules/shell/utils/dates'
 import { formatDateLong, toLocalDigits } from '#/modules/shell/utils/format'
 import { useNow } from '#/modules/shell/hooks/now.hook'
 import { usePrices } from '#/modules/dashboard/hooks/prices.hook'
@@ -28,8 +30,9 @@ const useDashboard = () => {
       reminderRepo.list(),
       planRepo.list(),
     ])
-    return { installments, plants, reminders, plans }
-  })
+    const data = { installments, plants, reminders, plans }
+    return { ...data, done: await loadDone(data, new Date()) }
+  }, [toIsoDate(now)]) // a new day empties the done list
   const agenda = q.data ? buildAgenda(q.data, now) : null
 
   return {
@@ -37,6 +40,7 @@ const useDashboard = () => {
     dateLabel: formatDateLong(now),
     error: q.status === 'error' ? q.error : null,
     agenda,
+    done: q.data?.done ?? [],
     plants: q.data?.plants,
     plans: q.data?.plans,
     summary: agenda

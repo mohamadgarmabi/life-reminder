@@ -7,8 +7,8 @@ import { toLocalDigits } from '#/modules/shell/utils/format'
 import { t } from '#/modules/shell/utils/i18n'
 
 const META: Record<PriceId, { icon: LucideIcon; tint: string }> = {
-  dollar: { icon: DollarSign, tint: 'bg-emerald-500/15 text-emerald-600' },
-  gold: { icon: Coins, tint: 'bg-amber-400/20 text-amber-600' },
+  dollar: { icon: DollarSign, tint: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' },
+  gold: { icon: Coins, tint: 'bg-amber-400/20 text-amber-700 dark:text-amber-400' },
 }
 
 const Change = ({ percent, className }: { percent: number; className?: string }) => {
@@ -18,7 +18,7 @@ const Change = ({ percent, className }: { percent: number; className?: string })
     <span
       className={cn(
         'inline-flex items-center gap-1 tabular-nums',
-        percent === 0 ? 'text-muted-foreground' : up ? 'text-emerald-600' : 'text-destructive',
+        percent === 0 ? 'text-muted-foreground' : up ? 'text-emerald-700 dark:text-emerald-400' : 'text-destructive',
         className,
       )}
     >

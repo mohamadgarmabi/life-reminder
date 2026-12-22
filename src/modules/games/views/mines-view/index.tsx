@@ -204,7 +204,7 @@ const MinesView = () => {
             className={cn(
               'flex aspect-square items-center justify-center rounded-[4px] font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring',
               cols > 10 ? 'text-[5cqw]' : 'text-[6cqw]',
-              cell.open ? (cell.mine ? 'bg-destructive/80' : 'bg-transparent') : 'bg-secondary active:bg-accent',
+              cell.open ? (cell.mine ? 'bg-destructive/80' : 'bg-transparent') : 'bg-fill active:bg-accent',
               cell.open && NUMBER_COLORS[cell.adj],
             )}
             onClick={(e) => handleTap(i, e.timeStamp)}

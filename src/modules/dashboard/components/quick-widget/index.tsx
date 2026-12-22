@@ -27,23 +27,19 @@ const QuickWidget = ({ size }: { size: WidgetSize }) => {
     <>
       <p className="mb-2 text-sm font-semibold">{t('dashboard.quick.title')}</p>
       <div className={cn('flex-1 gap-2', 'grid', small ? 'grid-cols-2' : 'grid-cols-4')}>
-        {QUICK_ACTIONS.map(({ to, icon: Icon, labelKey }) => (
+        {QUICK_ACTIONS.map(({ to, icon: Icon, tone, labelKey }) => (
           <Link
             key={to}
             to={to}
             search={{ new: true }}
             className={cn(
-              'flex flex-1 items-center gap-2 rounded-2xl bg-secondary text-sm font-medium transition-transform outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95',
+              'flex flex-1 items-center gap-2 rounded-2xl bg-muted text-xs font-medium transition-transform outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 active:scale-95',
               'flex-col justify-center',
               small ? 'py-1 text-xs' : 'py-3',
             )}
           >
-            <span className="relative">
+            <span className={cn('grid size-9 place-items-center rounded-xl', tone)}>
               <Icon className="size-5" aria-hidden />
-              <Plus
-                className="absolute -inset-e-2 -bottom-1 size-3 rounded-full bg-primary text-primary-foreground"
-                aria-hidden
-              />
             </span>
             {t(labelKey)}
           </Link>

@@ -9,6 +9,7 @@ import installments from '#/modules/installments/utils/installments.messages'
 import plans from '#/modules/plans/utils/plans.messages'
 import plants from '#/modules/plants/utils/plants.messages'
 import reminders from '#/modules/reminders/utils/reminders.messages'
+import today from '#/modules/today/utils/today.messages'
 import games from '#/modules/games/utils/games.messages'
 import adventure from '#/modules/games/adventure/utils/adventure.messages'
 
@@ -26,6 +27,7 @@ const fa = {
   ...plans.fa,
   ...plants.fa,
   ...reminders.fa,
+  ...today.fa,
   ...games.fa,
   ...adventure.fa,
 }
@@ -45,6 +47,7 @@ const MESSAGES: Record<Language, Record<MessageKey, string>> = {
     ...plans.en,
     ...plants.en,
     ...reminders.en,
+    ...today.en,
     ...games.en,
     ...adventure.en,
   },

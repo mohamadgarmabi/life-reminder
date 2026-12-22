@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { toast } from '#/components/liquid-glass'
+import { toast } from '#/components/toast'
 import { formatDayMonth, relativeDay } from '#/modules/shell/utils/format'
 import { cn } from '#/modules/shell/utils/cn'
 import { t } from '#/modules/shell/utils/i18n'

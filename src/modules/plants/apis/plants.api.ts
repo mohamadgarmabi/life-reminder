@@ -82,6 +82,22 @@ const plantRepo = {
     notifyDbChange()
     return true
   },
+
+  /** Takes back a logCare made on `date`; `previous` is the plant's last care date before it. */
+  undoCare: async (id: string, kind: CareKind, date: IsoDate, previous: IsoDate) => {
+    const db = await getDb()
+    const tx = db.transaction(['plants', 'waterings'], 'readwrite')
+    const logs = tx.objectStore('waterings')
+    const key = await logs.index('byPlantKindDate').getKey([id, kind, date])
+    if (key) await logs.delete(key)
+    const plant = plantSchema.safeParse(await tx.objectStore('plants').get(id))
+    const field = kind === 'water' ? 'lastWateredAt' : 'lastMistedAt'
+    // Changed since (edited, or cared for again): that newer date stays. Deleted plant: nothing to restore.
+    if (plant.success && plant.data[field] === date)
+      await tx.objectStore('plants').put({ ...plant.data, [field]: previous, updatedAt: nowIso() })
+    await tx.done
+    notifyDbChange()
+  },
 }
 
 export { plantRepo }

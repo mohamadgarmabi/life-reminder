@@ -2,7 +2,7 @@ import { Flower2, Plus, Stethoscope } from 'lucide-react'
 import { FormDialog } from '#/modules/shell/components/dialogs'
 import { EmptyState, ErrorState, ListSkeleton, PageHeader } from '#/modules/shell/components/states'
 import { Button } from '#/components/button'
-import { GlassTabs } from '#/components/liquid-glass'
+import { SegmentedTabs } from '#/components/segmented-tabs'
 import { SwipeHint } from '#/modules/shell/components/swipe-hint'
 import { AnimatedList } from '#/modules/shell/components/animated-list'
 import { ViewToggle } from '#/modules/shell/components/view-toggle'
@@ -64,9 +64,8 @@ const PlantsView = () => {
         }
       >
         {hasItems && (
-          <GlassTabs
+          <SegmentedTabs
             aria-label={t('plants.title')}
-            size="sm"
             value={filter}
             onValueChange={handleFilterChange}
             options={filters}

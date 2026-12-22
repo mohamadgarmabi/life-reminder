@@ -1,5 +1,5 @@
-import { type LazyLoadImageProps } from 'react-lazy-load-image-component'
+import type * as React from 'react'
 
-type ImageProps = Omit<LazyLoadImageProps, 'effect'>
+type ImageProps = React.ComponentProps<'img'>
 
 export type { ImageProps }

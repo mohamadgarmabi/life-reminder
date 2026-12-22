@@ -47,4 +47,12 @@ describe('buildAgenda', () => {
     expect(agenda.today.map((i) => i.title)).toEqual(['today', 'later'])
     expect(agenda.upcoming.map((i) => i.title)).toEqual(['soon'])
   })
+
+  it('lists misting separately from watering', () => {
+    const now = new Date(2026, 9, 31, 12)
+    const fern = { ...plant('fern', '2026-10-31'), mistingIntervalDays: 1, lastMistedAt: '2026-10-30' }
+    const agenda = buildAgenda({ installments: [], plants: [fern], reminders: [] }, now)
+    expect(agenda.today.map((i) => i.kind)).toEqual(['mist'])
+    expect(agenda.upcoming.map((i) => i.kind)).toEqual(['plant'])
+  })
 })

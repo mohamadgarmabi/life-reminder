@@ -4,7 +4,9 @@ import { ListSkeleton } from '#/modules/shell/components/states'
 import NotFoundView from '#/modules/shell/views/not-found-view'
 import RootView from '#/modules/shell/views/root-view'
 import appCss from '../styles.css?url'
+import textFont from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url'
 import { t } from '#/modules/shell/utils/i18n'
+import { THEME_COLORS } from '#/modules/shell/utils/theme'
 
 const base = import.meta.env.BASE_URL
 
@@ -22,14 +24,15 @@ export const Route = createRootRoute({
       },
       { title: t('shell.app.title') },
       { name: 'description', content: t('shell.app.description') },
-      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#f2f2f7' },
-      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#000000' },
+      { name: 'theme-color', media: '(prefers-color-scheme: light)', content: THEME_COLORS.light },
+      { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: THEME_COLORS.dark },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
-      { name: '', content: '' },
     ],
     links: [
+      // Persian text (the default language) otherwise waits for the stylesheet before its font starts loading.
+      { rel: 'preload', href: textFont, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
       { rel: 'stylesheet', href: appCss },
       { rel: 'manifest', href: `${base}manifest.webmanifest` },
       { rel: 'icon', href: `${base}favicon.svg`, type: 'image/svg+xml' },

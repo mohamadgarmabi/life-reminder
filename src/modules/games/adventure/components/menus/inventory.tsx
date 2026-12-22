@@ -55,7 +55,7 @@ const InventoryDrawer = ({ open, onOpenChange }: { open: boolean; onOpenChange: 
                       type="button"
                       disabled={!journal}
                       onClick={() => setReading(id)}
-                      className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-secondary/70 p-3 text-start disabled:opacity-100"
+                      className="flex min-h-14 w-full items-center gap-3 rounded-2xl bg-fill p-3 text-start disabled:opacity-100"
                     >
                       <span className="text-3xl" aria-hidden>
                         {item.icon}

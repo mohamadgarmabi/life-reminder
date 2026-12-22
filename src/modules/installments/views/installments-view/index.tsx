@@ -9,7 +9,7 @@ import { useViewMode } from '#/modules/shell/hooks/view-toggle.hook'
 import { Select } from '#/components/select'
 import { FilterSheet } from '#/modules/shell/components/filter-sheet'
 import { SwipeHint } from '#/modules/shell/components/swipe-hint'
-import { GlassTabs } from '#/components/liquid-glass'
+import { SegmentedTabs } from '#/components/segmented-tabs'
 import { InstallmentCard } from '#/modules/installments/components/installment-card'
 import { InstallmentForm } from '#/modules/installments/components/installment-form'
 import { PaymentHistory } from '#/modules/installments/components/payment-history'
@@ -73,9 +73,8 @@ const InstallmentsView = () => {
         }
       >
         {hasItems && (
-          <GlassTabs
+          <SegmentedTabs
             aria-label={t('installments.title')}
-            size="sm"
             value={filter}
             onValueChange={handleFilterChange}
             options={filters}

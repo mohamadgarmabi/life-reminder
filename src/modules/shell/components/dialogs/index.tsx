@@ -28,7 +28,9 @@ const FormDialog = ({
           <DrawerTitle>{title}</DrawerTitle>
           <DrawerDescription className={descriptionClassName}>{descriptionText}</DrawerDescription>
         </DrawerHeader>
-        <div className="min-h-0 min-w-0 w-full max-w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-28">{children}</div>
+        <div className="min-h-0 min-w-0 w-full max-w-full flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-28">
+          {children}
+        </div>
       </DrawerContent>
     </Drawer>
   )
@@ -63,13 +65,10 @@ const ConfirmDialog = ({
               onConfirm()
               onOpenChange(false)
             }}
-            glass={true}
-            glassMaterial='clear'
           >
             {confirmLabel ?? t('common.delete')}
           </Button>
-          <Button variant="outline" glass={true}
-            glassMaterial='clear' onClick={() => onOpenChange(false)}>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t('common.cancel')}
           </Button>
         </DrawerFooter>
